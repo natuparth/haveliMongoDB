@@ -1,3 +1,4 @@
+require("dotenv").config();
 
  var cors = require('cors');
 
@@ -18,7 +19,7 @@ const bodyParser = require('body-parser');
 
 const mongoose = require('mongoose');
 
-mongoose.connect('mongodb+srv://manasa_surisetti:Manu_1997@cluster0-yg5co.mongodb.net/test?retryWrites=true&w=majority',{useNewUrlParser: true}).then(()=>{
+mongoose.connect(process.env.MONGODB_URI,{useNewUrlParser: true}).then(()=>{
   console.log('connection successfull')
 }).catch(()=>{
   console.log('an error occurred')
