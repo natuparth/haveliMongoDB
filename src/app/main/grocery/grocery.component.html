@@ -1,89 +1,249 @@
 <!-- Welcome Animation -->
-<div class="Welcomecontainer" *ngIf='welcomeFlag'>
+@if (welcomeFlag) {
+  <div class="Welcomecontainer">
     <p>Loading List</p>
-    <div class="Loading"
-        [ngStyle]="{'animation-name':'Loadinganimation',
-                'animation-duration':'3s',
-                'animation-iteration-count': 'infinite',
-                'animation-direction':'alternate',
-                'animation-delay':i/5+'s'}"
-                *ngFor='let i of [0,1,2,3,4]'>
+    @for (i of [0, 1, 2, 3, 4]; track i) {
+      <div
+        class="Loading"
+        [ngStyle]="{
+          'animation-name': 'Loadinganimation',
+          'animation-duration': '3s',
+          'animation-iteration-count': 'infinite',
+          'animation-direction': 'alternate',
+          'animation-delay': i / 5 + 's',
+        }"
+      ></div>
+    }
+  </div>
+}
+@if (!welcomeFlag) {
+  <div class="d-flex flex-row bd-highlight mb-3">
+    <!-- Add Item Modal -->
+    <div>
+      <div class="backdrop" [ngStyle]="{ display: addDisplay }"></div>
+      <div
+        class="modal"
+        tabindex="-1"
+        role="dialog"
+        [ngStyle]="{ display: addDisplay }"
+      >
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h4 class="modal-title">Add Item</h4>
+              <button
+                type="button"
+                class="close"
+                aria-label="Close"
+                (click)="onCloseHandled('add')"
+              >
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">
+              <form
+                class="form-group"
+                [formGroup]="addItemForm"
+                (ngSubmit)="addItem(addItemForm)"
+              >
+                <label for="name">Name</label>
+                <input
+                  name="name"
+                  class="form-control"
+                  formControlName="name"
+                  type="text"
+                />
+                @if (
+                  !addItemForm.get("name").valid &&
+                  addItemForm.get("name").touched
+                ) {
+                  <p class="help-block text-danger">Please enter a name</p>
+                }
+                <label for="dateOfLastPurchase"> Date</label>
+                <input
+                  name="dateOfLastPurchase"
+                  class="form-control"
+                  formControlName="date"
+                  type="date"
+                  required
+                />
+                @if (
+                  !addItemForm.get("date").valid &&
+                  addItemForm.get("date").touched
+                ) {
+                  <p class="help-block text-danger">Please select a date</p>
+                }
+                <label for="type">Type </label>
+                <select
+                  class="form-control"
+                  formControlName="type"
+                  name="type"
+                  required
+                >
+                  <option value="cereals">Cereals/Grains</option>
+                  <option value="cleaning">HouseHold cleaning</option>
+                  <option value="spices">Spices</option>
+                  <option value="miscelleneous">Miscelleneous</option>
+                </select>
+                <label for="measurementUnit">Measurement Unit</label>
+                <select
+                  class="form-control"
+                  formControlName="measurementUnit"
+                  name="measurementUnit"
+                  required
+                >
+                  <option value="units">units</option>
+                  <option value="grams">grams</option>
+                </select>
+                <label for="quantity">Quantity(in gms)</label>
+                <input
+                  name="quantity"
+                  class="form-control"
+                  formControlName="quantity"
+                  type="number"
+                />
+                @if (
+                  !addItemForm.get("quantity").valid &&
+                  addItemForm.get("quantity").touched
+                ) {
+                  <p class="help-block text-danger">Please enter quantity</p>
+                }
+                <label for="price">Amount </label>
+                <input
+                  name="price"
+                  class="form-control"
+                  formControlName="price"
+                  type="number"
+                />
+                @if (
+                  !addItemForm.get("price").valid &&
+                  addItemForm.get("price").touched
+                ) {
+                  <p class="help-block text-danger">Please enter price</p>
+                }
+                <label for="consumptionPerDay">Consumption/Day </label>
+                <input
+                  name="consumptionPerDay"
+                  class="form-control"
+                  formControlName="consumptionPerDay"
+                  type="number"
+                />
+                @if (
+                  !addItemForm.get("consumptionPerDay").valid &&
+                  addItemForm.get("consumptionPerDay").touched
+                ) {
+                  <p class="help-block text-danger">
+                    Please enter consumptionPerDay
+                  </p>
+                }
+                <div class="modal-footer text-center">
+                  <button
+                    type="submit"
+                    class="btn btn-danger"
+                    data-dismiss="modal"
+                    [disabled]="!addItemForm.valid"
+                  >
+                    Add Item
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-</div>
-<div class="d-flex flex-row bd-highlight mb-3" *ngIf="!welcomeFlag">
-  <!-- Add Item Modal -->
-  <div>
-    <div class="backdrop" [ngStyle]="{ display: addDisplay }"></div>
-    <div class="modal" tabindex="-1" role="dialog" [ngStyle]="{ display: addDisplay }">
+    <!-- Add Item Modal Ends Here -->
+    <!-- Update Item Modal -->
+    <div class="backdrop" [ngStyle]="{ display: display }"></div>
+    <div
+      class="modal"
+      tabindex="-1"
+      role="dialog"
+      [ngStyle]="{ display: display }"
+    >
       <div class="modal-dialog" role="document">
         <div class="modal-content">
           <div class="modal-header">
-            <h4 class="modal-title">Add Item</h4>
-            <button type="button" class="close" aria-label="Close" (click)="onCloseHandled('add')">
+            <h4 class="modal-title">Update Item</h4>
+            <button
+              type="button"
+              class="close"
+              aria-label="Close"
+              (click)="onCloseHandled('update')"
+            >
               <span aria-hidden="true">&times;</span>
             </button>
           </div>
-
           <div class="modal-body">
-            <form class="form-group" [formGroup]="addItemForm" (ngSubmit)="addItem(addItemForm)">
+            <form [formGroup]="updateItemForm" class="form form-group">
               <label for="name">Name</label>
-              <input name="name" class="form-control" formControlName="name" type="text" />
-              <p class="help-block text-danger" *ngIf="
-                  !addItemForm.get('name').valid &&
-                  addItemForm.get('name').touched
-                ">
-                Please enter a name
-              </p>
+              <input
+                name="name"
+                class="form-control"
+                type="text"
+                formControlName="name"
+                [placeholder]="itemName"
+                readonly
+                [value]="itemName"
+              />
               <label for="dateOfLastPurchase"> Date</label>
-              <input name="dateOfLastPurchase" class="form-control" formControlName="date" type="date" required />
-              <p class="help-block text-danger" *ngIf="
-                  !addItemForm.get('date').valid &&
-                  addItemForm.get('date').touched
-                ">
-                Please select a date
-              </p>
-              <label for="type">Type </label>
-              <select class="form-control" formControlName="type" name="type" required>
-               <option value="cereals">Cereals/Grains</option>
-               <option value="cleaning">HouseHold cleaning</option>
-               <option value="spices">Spices</option>
-               <option value="miscelleneous">Miscelleneous</option>
-              </select>
-              <label for="measurementUnit" >Measurement Unit</label>
-              <select class="form-control" formControlName="measurementUnit" name="measurementUnit" required>
-               <option value="units">units</option>
-               <option value="grams">grams</option>
-              </select>
+              <input
+                name="dateOfLastPurchase"
+                class="form-control"
+                formControlName="date"
+                type="date"
+              />
+              @if (
+                !updateItemForm.get("date").valid &&
+                updateItemForm.get("date").touched
+              ) {
+                <p class="help-block text-danger">
+                  @if (updateItemForm.get("date").errors["invalidDate"]) {
+                    <span
+                      >Please select a date after the date {{ itemDate }}</span
+                    >
+                  }
+                  @if (updateItemForm.get("date").errors["required"]) {
+                    <span>Please select a date</span>
+                  }
+                </p>
+              }
               <label for="quantity">Quantity(in gms)</label>
-              <input name="quantity" class="form-control" formControlName="quantity" type="number" />
-              <p class="help-block text-danger" *ngIf="
-                  !addItemForm.get('quantity').valid &&
-                  addItemForm.get('quantity').touched
-                ">
-                Please enter quantity
-              </p>
-
+              <input
+                name="quantity"
+                class="form-control"
+                formControlName="quantity"
+                type="number"
+              />
+              @if (
+                !updateItemForm.get("quantity").valid &&
+                updateItemForm.get("quantity").touched
+              ) {
+                <p class="help-block text-danger">Please enter quantity</p>
+              }
               <label for="price">Amount </label>
-              <input name="price" class="form-control" formControlName="price" type="number" />
-              <p class="help-block text-danger" *ngIf="
-                  !addItemForm.get('price').valid &&
-                  addItemForm.get('price').touched
-                ">
-                Please enter price
-              </p>
-
-              <label for="consumptionPerDay">Consumption/Day </label>
-              <input name="consumptionPerDay" class="form-control" formControlName="consumptionPerDay" type="number" />
-              <p class="help-block text-danger" *ngIf="
-                  !addItemForm.get('consumptionPerDay').valid &&
-                  addItemForm.get('consumptionPerDay').touched
-                ">
-                Please enter consumptionPerDay
-              </p>
-
+              <input
+                name="price"
+                class="form-control"
+                formControlName="price"
+                type="number"
+              />
+              @if (
+                !updateItemForm.get("price").valid &&
+                updateItemForm.get("price").touched
+              ) {
+                <p class="help-block text-danger">Please enter amount</p>
+              }
               <div class="modal-footer text-center">
-                <button type="submit" class="btn btn-danger" data-dismiss="modal" [disabled]="!addItemForm.valid">
-                  Add Item
+                <button
+                  (click)="updateItem()"
+                  class="btn btn-danger"
+                  [disabled]="!updateItemForm.valid"
+                >
+                  Update Item
+                </button>
+                <button (click)="deleteItem()" class="btn btn-danger">
+                  Delete Item
                 </button>
               </div>
             </form>
@@ -91,107 +251,50 @@
         </div>
       </div>
     </div>
-  </div>
-  <!-- Add Item Modal Ends Here -->
-
-  <!-- Update Item Modal -->
-  <div class="backdrop" [ngStyle]="{ display: display }"></div>
-  <div class="modal" tabindex="-1" role="dialog" [ngStyle]="{ display: display }">
-    <div class="modal-dialog" role="document">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h4 class="modal-title">Update Item</h4>
-          <button type="button" class="close" aria-label="Close" (click)="onCloseHandled('update')">
-            <span aria-hidden="true">&times;</span>
-          </button>
-        </div>
-
-        <div class="modal-body">
-          <form [formGroup]="updateItemForm" class="form form-group">
-            <label for="name">Name</label>
-            <input name="name" class="form-control" type="text" formControlName="name" [placeholder]="itemName" readonly
-              [value]="itemName" />
-
-            <label for="dateOfLastPurchase"> Date</label>
-            <input name="dateOfLastPurchase" class="form-control" formControlName="date" type="date" />
-
-            <p class="help-block text-danger" *ngIf="
-                !updateItemForm.get('date').valid &&
-                updateItemForm.get('date').touched
-              ">
-              <span *ngIf="updateItemForm.get('date').errors['invalidDate']">Please select a date after the date
-                {{ itemDate }}</span>
-              <span *ngIf="updateItemForm.get('date').errors['required']">Please select a date</span>
-            </p>
-
-            <label for="quantity">Quantity(in gms)</label>
-            <input name="quantity" class="form-control" formControlName="quantity" type="number" />
-            <p class="help-block text-danger" *ngIf="
-                !updateItemForm.get('quantity').valid &&
-                updateItemForm.get('quantity').touched
-              ">
-              Please enter quantity
-            </p>
-
-            <label for="price">Amount </label>
-            <input name="price" class="form-control" formControlName="price" type="number" />
-            <p class="help-block text-danger" *ngIf="
-                !updateItemForm.get('price').valid &&
-                updateItemForm.get('price').touched
-              ">
-              Please enter amount
-            </p>
-
-            <div class="modal-footer text-center">
-              <button (click)="updateItem()" class="btn btn-danger" [disabled]="!updateItemForm.valid">
-                Update Item
-              </button>
-              <button  (click)="deleteItem()" class="btn btn-danger">
-                Delete Item
-              </button>
-            </div>
+    <!-- Update Item Modal Ends Here -->
+    <div class="w-75 bd-highlight">
+      <!-- Search Bar Div -->
+      <div
+        class="d-flex flex-row bd-highlight"
+        style="width: 100%; height: 60px"
+      >
+        <div class="w-75 ml-2">
+          <form [formGroup]="searchForm">
+            <input
+              formControlName="search"
+              style="
+                border-radius: 25px;
+                border: 2px solid greenyellow;
+                outline: none;
+                width: 35%;
+                margin-top: 15px;
+              "
+              id="search"
+              placeholder="search item"
+            />
           </form>
         </div>
+        <div class="w-25 mt-2">
+          <button class="btn btn-primary" (click)="openAddModal()">
+            Add Item
+          </button>
+        </div>
       </div>
+      <!-- Search Bar Div Ends   -->
+      <!-- grocery List  -->
+      <ag-grid-angular
+        style="width: 100%; height: 600px"
+        [theme]="gridTheme"
+        [columnDefs]="columnDefs"
+        [rowData]="rowData"
+        [overlayNoRowsTemplate]="overlayNoRowTemplate"
+        (rowClicked)="onRowClicked($event)"
+        (gridReady)="onGridReady($event)"
+      >
+      </ag-grid-angular>
+    </div>
+    <div class="w-25 bd-highlight">
+      <app-shopping-list [inputList]="itemsArray"></app-shopping-list>
     </div>
   </div>
-  <!-- Update Item Modal Ends Here -->
-
-
-
-  <div class="w-75 bd-highlight"> <!-- Search Bar Div -->
-    <div class="d-flex flex-row bd-highlight" style="width: 100%; height: 60px;">
-      <div class="w-75 ml-2">
-      <form [formGroup]="searchForm">
-        <input formControlName="search"
-          style="border-radius: 25px ;border: 2px solid greenyellow; outline: none; width: 35%; margin-top:15px" id="search"
-          placeholder="search item" />
-      </form>
-      </div>
-      <div class="w-25 mt-2" >
-        <button class="btn btn-primary" (click)="openAddModal()">Add Item</button>
-      </div>
-    </div>
-  <!-- Search Bar Div Ends   -->
-
-     <!-- grocery List  -->
-    <ag-grid-angular
-      style="width: 100%; height:600px"
-      class="ag-theme-alpine"
-      [columnDefs]="columnDefs"
-      [rowData] = "rowData"
-      [overlayNoRowsTemplate] = "overlayNoRowTemplate"
-      (rowClicked)='onRowClicked($event)'
-      (gridReady)='onGridReady($event)'
-
-
-     >
-    </ag-grid-angular></div>
-  <div class="w-25 bd-highlight">
-    <app-shopping-list [inputList]="itemsArray"></app-shopping-list>
-  </div>
-
-
-
-
-</div>
+}

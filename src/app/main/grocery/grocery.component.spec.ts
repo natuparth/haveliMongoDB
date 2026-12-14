@@ -1,16 +1,15 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from "@angular/core/testing";
 
-import { GroceryComponent } from './grocery.component';
+import { GroceryComponent } from "./grocery.component";
 
-describe('GroceryComponent', () => {
+describe("GroceryComponent", () => {
   let component: GroceryComponent;
   let fixture: ComponentFixture<GroceryComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ GroceryComponent ]
-    })
-    .compileComponents();
+      declarations: [GroceryComponent],
+    }).compileComponents();
   }));
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('GroceryComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

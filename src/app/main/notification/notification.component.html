@@ -1,31 +1,79 @@
 <ul class="nav nav-tabs justify-content-center">
- <li class="nav-item">
-  <a class="nav-link text-secondary"  (click)= "onRequestOpen()" >Requests <span *ngIf="notifications.length" class="badge" [ngStyle]="{'color': 'red'}">{{notifications.length}}</span>
-  </a>
- </li>
- <li class="nav-item mx-3">
-  <a class="nav-link text-secondary"  (click)= "onNotificationOpen()" >Notifications</a>
-</li>
-</ul>
-<div *ngIf="requestArea">
-<ul class="list-group"  *ngIf = "notifications.length>0 ;else noRequestsBlock">
-  <li *ngFor="let notification of notifications;index as i" (click)="openRequest(i)"  class="list-group-item py-0">
-    <div *ngIf ="notification.Status === 'Pending'">
-      <div class="m-0 p-0 border-bottom">
-        <span class="specialWords">{{notification.for}}</span> has requested for joining group <span class="specialWords">{{notification.groupName}}</span>
-      </div>
-      <div class="mt-2" *ngIf="i==openRequestNumber">
-        <button class="btn btn-dark mr-2" (click)="changeRequestStatus(notification._id,'accepted', notification.for, notification.groupId)">
-          Accept
-        </button>
-        <button class="btn btn-dark" (click) = "changeRequestStatus(notification._id,'rejected', notification.for, notification.groupId)">
-          Reject
-        </button>
-      </div>
-    </div>
+  <li class="nav-item">
+    <a class="nav-link text-secondary" (click)="onRequestOpen()"
+      >Requests
+      @if (notifications.length) {
+        <span class="badge" [ngStyle]="{ color: 'red' }">{{
+          notifications.length
+        }}</span>
+      }
+    </a>
   </li>
-
- </ul>
- <ng-template class="text-secondary" #noRequestsBlock><span> You don't have any pending request </span></ng-template>
-</div>
- <ul class="list-group collapse"  *ngIf="notificationArea"> Hello</ul>
+  <li class="nav-item mx-3">
+    <a class="nav-link text-secondary" (click)="onNotificationOpen()"
+      >Notifications</a
+    >
+  </li>
+</ul>
+@if (requestArea) {
+  <div>
+    @if (notifications.length > 0) {
+      <ul class="list-group">
+        @for (
+          notification of notifications;
+          track notification;
+          let i = $index
+        ) {
+          <li (click)="openRequest(i)" class="list-group-item py-0">
+            @if (notification.Status === "Pending") {
+              <div>
+                <div class="m-0 p-0 border-bottom">
+                  <span class="specialWords">{{ notification.for }}</span> has
+                  requested for joining group
+                  <span class="specialWords">{{ notification.groupName }}</span>
+                </div>
+                @if (i == openRequestNumber) {
+                  <div class="mt-2">
+                    <button
+                      class="btn btn-dark mr-2"
+                      (click)="
+                        changeRequestStatus(
+                          notification._id,
+                          'accepted',
+                          notification.for,
+                          notification.groupId
+                        )
+                      "
+                    >
+                      Accept
+                    </button>
+                    <button
+                      class="btn btn-dark"
+                      (click)="
+                        changeRequestStatus(
+                          notification._id,
+                          'rejected',
+                          notification.for,
+                          notification.groupId
+                        )
+                      "
+                    >
+                      Reject
+                    </button>
+                  </div>
+                }
+              </div>
+            }
+          </li>
+        }
+      </ul>
+    } @else {
+      <span> You don't have any pending request </span>
+    }
+  </div>
+}
+@if (notificationArea) {
+  <ul class="list-group collapse">
+    Hello
+  </ul>
+}

@@ -5,13 +5,13 @@ import { CircleLoadComponent } from 'src/shared/LoadingBar/circle-load/circle-lo
 import { DotJumpComponent } from './LoadingBar/dot-jump/dot-jump.component';
 import { FooterComponent } from './footer/footer.component';
 import { PiechartComponent } from './graphs/piechart/piechart.component';
-import { HighchartsChartModule } from 'highcharts-angular';
+import { HighchartsChartComponent } from 'highcharts-angular';
 import { ScatterplotComponent } from './graphs/scatterplot/scatterplot.component';
 import { DotjumpblackComponent } from './LoadingBar/dotjumpblack/dotjumpblack.component'
 
 @NgModule({
 declarations: [CircleLoadComponent, DotJumpComponent, FooterComponent, PiechartComponent, ScatterplotComponent, DotjumpblackComponent],
-imports: [CommonModule, HighchartsChartModule],
+imports: [CommonModule, HighchartsChartComponent],
 exports: [ReactiveFormsModule, FormsModule, CommonModule, CircleLoadComponent, DotJumpComponent, FooterComponent, PiechartComponent, ScatterplotComponent, DotjumpblackComponent]
 })
 

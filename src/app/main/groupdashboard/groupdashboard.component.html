@@ -1,9 +1,29 @@
 <div class="groupDashboardContainer">
-    <h2>&emsp;{{groupName}}</h2>
-    <div class="graphsContainer">
-        <app-piechart class="graphs" *ngIf="expCompareFlag" [graphDataList]="expCompareData" [graphDataLabel]="expCompareDataLabels"></app-piechart>
-        <app-splitexpense class="graphs" *ngIf="splitGraphFlag" [graphDataList]="splitGraphData" [groupDetails]="groupDetails"></app-splitexpense>
-        <app-scatterplot class="graphs" *ngIf="expByDateFlag" [graphDataList]="expDateGraphData" [graphDataLabel]="expDateGraphDataLabels"></app-scatterplot>
-        <h2 *ngIf="!expCompareFlag && !splitGraphFlag && !expByDateFlag">No Data Available</h2>
-    </div>
+  <h2>&emsp;{{ groupName }}</h2>
+  <div class="graphsContainer">
+    @if (expCompareFlag) {
+      <app-piechart
+        class="graphs"
+        [graphDataList]="expCompareData"
+        [graphDataLabel]="expCompareDataLabels"
+      ></app-piechart>
+    }
+    @if (splitGraphFlag) {
+      <app-splitexpense
+        class="graphs"
+        [graphDataList]="splitGraphData"
+        [groupDetails]="groupDetails"
+      ></app-splitexpense>
+    }
+    @if (expByDateFlag) {
+      <app-scatterplot
+        class="graphs"
+        [graphDataList]="expDateGraphData"
+        [graphDataLabel]="expDateGraphDataLabels"
+      ></app-scatterplot>
+    }
+    @if (!expCompareFlag && !splitGraphFlag && !expByDateFlag) {
+      <h2>No Data Available</h2>
+    }
+  </div>
 </div>

@@ -1,16 +1,15 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from "@angular/core/testing";
 
-import { DotjumpblackComponent } from './dotjumpblack.component';
+import { DotjumpblackComponent } from "./dotjumpblack.component";
 
-describe('DotjumpblackComponent', () => {
+describe("DotjumpblackComponent", () => {
   let component: DotjumpblackComponent;
   let fixture: ComponentFixture<DotjumpblackComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ DotjumpblackComponent ]
-    })
-    .compileComponents();
+      declarations: [DotjumpblackComponent],
+    }).compileComponents();
   }));
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('DotjumpblackComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });
