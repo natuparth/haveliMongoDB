@@ -2,8 +2,9 @@ import { Pipe, PipeTransform } from '@angular/core';
 import { Item } from './models/item.model';
 
 @Pipe({
-  name: 'itemFilter',
-  pure: false
+    name: 'itemFilter',
+    pure: false,
+    standalone: false
 })
 export class ItemFilterPipe implements PipeTransform {
 

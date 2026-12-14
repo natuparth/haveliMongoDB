@@ -1,16 +1,15 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from "@angular/core/testing";
 
-import { DoughnutComponent } from './doughnut.component';
+import { DoughnutComponent } from "./doughnut.component";
 
-describe('DoughnutComponent', () => {
+describe("DoughnutComponent", () => {
   let component: DoughnutComponent;
   let fixture: ComponentFixture<DoughnutComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ DoughnutComponent ]
-    })
-    .compileComponents();
+      declarations: [DoughnutComponent],
+    }).compileComponents();
   }));
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('DoughnutComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

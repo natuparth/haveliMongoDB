@@ -43,7 +43,7 @@ router.post("/login", (req, res, next) => {
     fetchedUser = user;
    bcrypt.compare(req.body.password,user.password,(val, same)=>{
      if(same == true){
-      const token = jwt.sign({email: fetchedUser.email, user_id: fetchedUser._id},"this_is_the_secret_message",{expiresIn: "1h"});
+      const token = jwt.sign({email: fetchedUser.email, user_id: fetchedUser._id},process.env.JWT_SECRET,{expiresIn: "1h"});
          res.status(200).json({
            token : token,
            message : 'user signed in successfully',

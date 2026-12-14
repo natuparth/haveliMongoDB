@@ -1,12 +1,12 @@
 import { TestBed } from '@angular/core/testing';
 
-import { ExpenseServiceService } from './expense-service.service';
+import { ExpenseService } from './expense-service.service';
 
-describe('ExpenseServiceService', () => {
+describe('ExpenseService', () => {
   beforeEach(() => TestBed.configureTestingModule({}));
 
   it('should be created', () => {
-    const service: ExpenseServiceService = TestBed.get(ExpenseServiceService);
+    const service: ExpenseService = TestBed.inject(ExpenseService);
     expect(service).toBeTruthy();
   });
 });

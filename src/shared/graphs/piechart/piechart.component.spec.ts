@@ -1,16 +1,15 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from "@angular/core/testing";
 
-import { PiechartComponent } from './piechart.component';
+import { PiechartComponent } from "./piechart.component";
 
-describe('PiechartComponent', () => {
+describe("PiechartComponent", () => {
   let component: PiechartComponent;
   let fixture: ComponentFixture<PiechartComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ PiechartComponent ]
-    })
-    .compileComponents();
+      declarations: [PiechartComponent],
+    }).compileComponents();
   }));
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('PiechartComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });
